@@ -31,6 +31,17 @@ h1, h2, h3 { font-weight: 800; line-height: 1.2; text-wrap: balance; }
 .page ul { padding-left: 1.3em; }
 .page li { margin: .3em 0; }
 .page li::marker { color: var(--leaf); }
+.page table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-size: 1rem; line-height: 1.45; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+.page th { font-weight: 800; color: var(--soft); }
+@media (max-width: 600px) {
+  .page thead { display: none; }
+  .page table, .page tbody, .page tr, .page td { display: block; }
+  .page tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .page td { padding: 2px 0; border: 0; }
+  .page td:first-child { font-weight: 800; }
+  .page td:not(:first-child)::before { content: attr(data-head) ": "; color: var(--soft); }
+}
 .draft { background: var(--note); border: 1px solid var(--note-line); padding: 8px 14px; border-radius: 12px; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; padding: 0; list-style: none; }
 .page .jump li { margin: 0; }
